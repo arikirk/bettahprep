@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mo' Bettahs — GM Operations Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Francois+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root {
+  /* PRIMARY BRAND COLORS */
+  --pua-red:      #DA291C;
+  --pua-red-dark: #A81E13;
+  --pua-red-light:#F7D0CE;
+  --oahu-gold:    #FAAB1C;
+  --oahu-gold-dk: #C7851000;
+  --oahu-gold-lt: #FEF3D8;
+  --lush-green:   #173F35;
+  --dark-sand:    #FBEDD8;
+  /* SECONDARY BRAND COLORS */
+  --bettah-black: #221E1E;
+  --dark-green:   #00271F;
+  --sea-foam:     #A5B99C;
+  --sea-foam-lt:  #EBF0E8;
+  --light-sand:   #FCF6EE;
+  --coconut:      #924C2E;
+  --coconut-lt:   #F5E8E2;
+  /* FUNCTIONAL */
+  --white:        #FFFFFF;
+  --gray-border:  #E2D9C8;
+  --text-main:    #221E1E;
+  --text-muted:   #6B5F52;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--dark-green);
+  color: var(--text-main);
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--pua-red);
+  position: relative;
+  overflow: hidden;
+}
+header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+header::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 7px;
+  background: var(--oahu-gold);
+}
+.header-inner {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 22px 32px 30px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+}
+.logo-mark {
+  width: 72px; height: 72px;
+  background: var(--oahu-gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  border: 3px solid rgba(255,255,255,0.4);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+}
+.logo-mark span {
+  font-family: 'Francois One', sans-serif;
+  font-size: 26px;
+  color: var(--pua-red);
+  letter-spacing: 1px;
+}
+.header-text h1 {
+  font-family: 'Francois One', sans-serif;
+  font-size: 40px;
+  color: var(--white);
+  letter-spacing: 2px;
+  line-height: 1;
+  text-transform: uppercase;
+  text-shadow: 3px 3px 0 rgba(0,0,0,0.25);
+}
+.header-sub {
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.header-sub span {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.75);
+}
+.header-sub .dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--oahu-gold);
+  flex-shrink: 0;
+}
+
+/* ── TAB NAV ── */
+.tab-nav {
+  background: var(--dark-green);
+  border-bottom: 3px solid var(--oahu-gold);
+}
+.tab-nav-inner {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 0 28px;
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.tab-btn {
+  font-family: 'Francois One', sans-serif;
+  font-size: 15px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 14px 24px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: transparent;
+  color: rgba(255,255,255,0.5);
+  border-bottom: 3px solid transparent;
+  margin-bottom: -3px;
+}
+.tab-btn:hover:not(.active) { color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.06); }
+.tab-btn.active {
+  background: var(--dark-sand);
+  color: var(--pua-red);
+  border-bottom: 3px solid var(--oahu-gold);
+  border-radius: 8px 8px 0 0;
+}
+
+/* ── MAIN ── */
+main {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 30px 20px 70px;
+}
+.tab-page { display: none; }
+.tab-page.active { display: block; }
+
+/* ── SECTION LABELS ── */
+.sec-label {
+  font-family: 'Francois One', sans-serif;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--oahu-gold);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sec-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(250,171,28,0.3);
+}
+
+/* ── PANELS ── */
+.panel {
+  background: var(--light-sand);
+  border-radius: 14px;
+  padding: 26px;
+  margin-bottom: 22px;
+  border: 2px solid var(--gray-border);
+}
+.panel-red   { border-color: var(--pua-red); }
+.panel-gold  { border-color: var(--oahu-gold); }
+.panel-green { border-color: var(--lush-green); }
+.panel-teal  { border-color: var(--sea-foam); }
+.panel-coco  { border-color: var(--coconut); }
+
+.panel h2 {
+  font-family: 'Francois One', sans-serif;
+  font-size: 20px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 2px dashed var(--gray-border);
+}
+.panel-red h2   { color: var(--pua-red); }
+.panel-gold h2  { color: var(--coconut); }
+.panel-green h2 { color: var(--lush-green); }
+.panel-teal h2  { color: var(--dark-green); }
+.panel-coco h2  { color: var(--coconut); }
+
+/* ── FORM ── */
+.setup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+.field-group { display: flex; flex-direction: column; gap: 5px; }
+label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+}
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select, textarea {
+  padding: 10px 13px;
+  border: 2px solid var(--gray-border);
+  border-radius: 10px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
+  background: var(--white);
+  transition: border-color 0.2s;
+  width: 100%;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--pua-red);
+  background: var(--white);
+}
+textarea { resize: vertical; min-height: 70px; }
+
+/* ── TABLES ── */
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table thead tr { background: var(--lush-green); }
+.data-table thead th {
+  padding: 10px 13px;
+  text-align: left;
+  font-family: 'Francois One', sans-serif;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--dark-sand);
+  font-weight: 400;
+}
+.data-table thead th:first-child { border-radius: 8px 0 0 8px; }
+.data-table thead th:last-child  { border-radius: 0 8px 8px 0; }
+.data-table tbody tr { border-bottom: 1px solid var(--gray-border); transition: background 0.15s; }
+.data-table tbody tr:hover { background: var(--dark-sand); }
+.data-table tbody td { padding: 9px 13px; font-size: 13px; vertical-align: middle; }
+.data-table input[type="number"] { padding: 6px 9px; font-size: 13px; border-radius: 8px; min-width: 75px; }
+.cat-row td {
+  background: var(--oahu-gold-lt, #FEF3D8);
+  background: #FEF3D8;
+  padding: 5px 13px;
+  font-family: 'Francois One', sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--coconut);
+}
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-block;
+  font-family: 'Francois One', sans-serif;
+  font-size: 18px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+  text-align: center;
+}
+.btn:active { transform: translateY(3px); }
+
+.btn-block { display: block; width: 100%; font-size: 22px; padding: 17px; margin-bottom: 22px; }
+
+.btn-red  { background: var(--pua-red);   color: var(--white);      box-shadow: 0 5px 0 var(--pua-red-dark); }
+.btn-red:hover  { background: var(--pua-red-dark); transform: translateY(-1px); box-shadow: 0 6px 0 #7A1009; }
+
+.btn-gold { background: var(--oahu-gold); color: var(--lush-green); box-shadow: 0 5px 0 #C88A0A; }
+.btn-gold:hover { background: #E09A10; transform: translateY(-1px); }
+
+.btn-green { background: var(--lush-green); color: var(--dark-sand); box-shadow: 0 5px 0 var(--dark-green); }
+.btn-green:hover { background: var(--dark-green); transform: translateY(-1px); }
+
+.btn-sm { font-size: 14px; padding: 9px 20px; border-radius: 10px; box-shadow: 0 3px 0 rgba(0,0,0,0.2); }
+.btn-sm:active { transform: translateY(2px); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-main);
+  border: 2px solid var(--gray-border);
+  box-shadow: none;
+  font-size: 13px;
+  padding: 8px 16px;
+}
+.btn-outline:hover { background: var(--dark-sand); }
+
+/* ── BADGES ── */
+.badge {
+  display: inline-block;
+  padding: 3px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+.badge-make  { background: var(--pua-red-light); color: var(--pua-red-dark); }
+.badge-good  { background: var(--sea-foam-lt);   color: var(--lush-green);   }
+.badge-warn  { background: var(--coconut-lt);    color: var(--coconut);      }
+.badge-zero  { background: var(--gray-border);   color: var(--text-muted);   }
+.badge-gold  { background: #FEF3D8;              color: var(--coconut);      }
+
+/* ── SUMMARY CARDS ── */
+.cards-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.s-card { border-radius: 12px; padding: 16px; text-align: center; }
+.s-card .sc-num {
+  font-family: 'Francois One', sans-serif;
+  font-size: 34px;
+  line-height: 1;
+}
+.s-card .sc-lbl {
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-top: 5px;
+}
+.sc-red    { background: var(--pua-red-light); }
+.sc-red    .sc-num, .sc-red    .sc-lbl { color: var(--pua-red-dark); }
+.sc-green  { background: var(--sea-foam-lt);  }
+.sc-green  .sc-num, .sc-green  .sc-lbl { color: var(--lush-green);  }
+.sc-gold   { background: #FEF3D8; }
+.sc-gold   .sc-num, .sc-gold   .sc-lbl { color: var(--coconut);     }
+.sc-sand   { background: var(--dark-sand);    }
+.sc-sand   .sc-num, .sc-sand   .sc-lbl { color: var(--text-muted);  }
+.sc-coco   { background: var(--coconut-lt);   }
+.sc-coco   .sc-num, .sc-coco   .sc-lbl { color: var(--coconut);     }
+
+/* ── NOTE BOXES ── */
+.note-box    { background:#FEF3D8; border:2px solid var(--oahu-gold); border-radius:10px; padding:11px 15px; font-size:13px; color:var(--coconut); font-weight:700; margin-top:16px; }
+.alert-box   { background:var(--pua-red-light); border:2px solid var(--pua-red); border-radius:10px; padding:11px 15px; font-size:13px; color:var(--pua-red-dark); font-weight:700; margin-top:16px; }
+.success-box { background:var(--sea-foam-lt); border:2px solid var(--sea-foam); border-radius:10px; padding:11px 15px; font-size:13px; color:var(--lush-green); font-weight:700; margin-top:16px; }
+
+/* ── RESULTS ── */
+.results-section { display: none; }
+.results-section.visible { display: block; }
+.results-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 18px; padding-bottom: 12px;
+  border-bottom: 2px dashed var(--gray-border);
+  flex-wrap: wrap; gap: 10px;
+}
+.results-header h2 {
+  font-family: 'Francois One', sans-serif;
+  font-size: 20px; letter-spacing: 1px; text-transform: uppercase;
+  color: var(--lush-green); border: none; margin: 0; padding: 0;
+}
+.print-btn {
+  background: var(--bettah-black); color: var(--oahu-gold);
+  border: none; border-radius: 10px; padding: 9px 18px;
+  font-family: 'Francois One', sans-serif;
+  font-size: 14px; letter-spacing: 1px; cursor: pointer; text-transform: uppercase;
+}
+.print-btn:hover { background: #3A3232; }
+
+/* ── WASTE ENTRY CARDS ── */
+.waste-entry {
+  background: var(--dark-sand);
+  border-radius: 12px; padding: 14px;
+  margin-bottom: 10px;
+  display: flex; align-items: flex-start; gap: 14px; flex-wrap: wrap;
+  border-left: 4px solid var(--pua-red);
+}
+.waste-entry .we-name { font-weight: 800; font-size: 14px; color: var(--text-main); }
+.waste-entry .we-meta { font-size: 12px; color: var(--text-muted); font-weight: 700; margin-top: 3px; }
+.waste-entry .we-cost { font-family: 'Francois One', sans-serif; font-size: 24px; color: var(--pua-red); }
+.we-delete {
+  background: none; border: none; cursor: pointer;
+  color: var(--text-muted); font-size: 16px;
+  padding: 4px 8px; border-radius: 6px; margin-left: auto;
+}
+.we-delete:hover { background: var(--pua-red-light); color: var(--pua-red); }
+
+/* ── INSIGHT PILLS ── */
+.insight-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--sea-foam-lt);
+  border: 1px solid var(--sea-foam);
+  border-radius: 20px; padding: 6px 14px;
+  font-size: 13px; font-weight: 700;
+  color: var(--lush-green);
+  margin: 4px 4px 4px 0;
+}
+.insight-pill.warn { background: var(--pua-red-light); border-color: var(--pua-red); color: var(--pua-red-dark); }
+
+/* ── ITEM LABELS ── */
+.i-name { font-weight: 800; font-size: 13px; color: var(--text-main); }
+.i-unit { font-size: 10px; color: var(--text-muted); font-weight: 600; }
+
+/* ── CHART ── */
+.chart-wrap { position: relative; width: 100%; }
+
+/* ── HISTORY ROW ── */
+.hist-row td { padding: 9px 12px; font-size: 13px; border-bottom: 1px solid var(--gray-border); }
+.hist-row:hover td { background: var(--dark-sand); }
+
+/* ── DIVIDER ── */
+.divider { height: 1px; background: var(--gray-border); margin: 20px 0; }
+
+/* ── FOOTER ── */
+footer {
+  text-align: center; padding: 20px;
+  font-size: 11px; font-weight: 800;
+  color: rgba(255,255,255,0.25);
+  letter-spacing: 2px; text-transform: uppercase;
+}
+
+/* ── PRINT ── */
+@media print {
+  body { background: white; }
+  header { print-color-adjust: exact; }
+  .tab-nav, .btn-block, .print-btn, .we-delete { display: none !important; }
+  .tab-page { display: block !important; }
+  .results-section { display: block !important; }
+  footer { display: none; }
+}
+
+@media (max-width: 600px) {
+  .header-text h1 { font-size: 26px; }
+  .logo-mark { width: 54px; height: 54px; }
+  main { padding: 16px 10px 40px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ HEADER ═══════════════════ -->
+<header>
+  <div class="header-inner">
+    <div class="logo-mark"><span>MB</span></div>
+    <div class="header-text">
+      <h1>Mo' Bettahs GM Hub</h1>
+      <div class="header-sub">
+        <span>Daily Prep</span>
+        <div class="dot"></div>
+        <span>Waste Tracker</span>
+        <div class="dot"></div>
+        <span>COGS Insights</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════ TAB NAV ═══════════════════ -->
+<div class="tab-nav">
+  <div class="tab-nav-inner">
+    <button class="tab-btn active" onclick="showTab('prep',this)">📋 Daily Prep</button>
+    <button class="tab-btn" onclick="showTab('waste',this)">🗑 End-of-Day Waste</button>
+    <button class="tab-btn" onclick="showTab('insights',this)">📊 Waste Insights</button>
+  </div>
+</div>
+
+<main>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  TAB 1 — DAILY PREP                           -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="tab-page active" id="tab-prep">
+
+  <div class="sec-label">Store Setup</div>
+  <div class="panel panel-gold">
+    <h2>Today's Info</h2>
+    <div class="setup-grid">
+      <div class="field-group"><label>Store / Location</label><input type="text" id="store-name" placeholder="e.g. Lindon, UT" /></div>
+      <div class="field-group"><label>Date</label><input type="date" id="prep-date" /></div>
+      <div class="field-group"><label>Day of Week</label>
+        <select id="day-of-week">
+          <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+          <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+        </select>
+      </div>
+      <div class="field-group"><label>Projected Sales ($)</label>
+        <input type="number" id="proj-sales" placeholder="e.g. 3500" min="0" step="50" oninput="updatePar()" />
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">On-Hand Inventory</div>
+  <div class="panel panel-red">
+    <h2>Enter Current On-Hand Quantities</h2>
+    <table class="data-table">
+      <thead><tr>
+        <th style="width:28%">Item</th>
+        <th style="width:17%">Par Level</th>
+        <th style="width:18%">On Hand</th>
+        <th style="width:15%">× Multiplier</th>
+        <th style="width:14%">Cost / Unit</th>
+      </tr></thead>
+      <tbody id="items-body"></tbody>
+    </table>
+    <div class="note-box">💡 Par levels auto-adjust with projected sales. Set cost per unit so waste tracking can calculate your dollar impact on COGS.</div>
+  </div>
+
+  <button class="btn btn-red btn-block" onclick="calculate()">🤙 CALCULATE WHAT TO PREP</button>
+
+  <div class="results-section" id="prep-results">
+    <div class="panel panel-green">
+      <div class="results-header">
+        <div>
+          <h2>✅ Today's Prep List</h2>
+          <div id="results-meta" style="font-size:13px;color:var(--text-muted);font-weight:700;margin-top:3px;"></div>
+        </div>
+        <button class="print-btn" onclick="window.print()">🖨 Print</button>
+      </div>
+      <div class="cards-row" id="summary-cards"></div>
+      <table class="data-table">
+        <thead><tr>
+          <th style="width:26%">Item</th>
+          <th style="width:14%">Par</th>
+          <th style="width:14%">On Hand</th>
+          <th style="width:14%">To Make</th>
+          <th style="width:14%">Est. Cost</th>
+          <th style="width:18%">Status</th>
+        </tr></thead>
+        <tbody id="results-body"></tbody>
+      </table>
+      <div class="note-box" id="results-note"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  TAB 2 — WASTE LOG                            -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="tab-page" id="tab-waste">
+
+  <div class="sec-label">Log Waste</div>
+  <div class="panel panel-gold">
+    <h2>Add a Waste Entry</h2>
+    <div class="setup-grid" style="margin-bottom:16px;">
+      <div class="field-group"><label>Date</label><input type="date" id="waste-date" /></div>
+      <div class="field-group"><label>Store</label><input type="text" id="waste-store" placeholder="e.g. Lindon, UT" /></div>
+      <div class="field-group"><label>Item</label>
+        <select id="waste-item"><option value="">— Select Item —</option></select>
+      </div>
+      <div class="field-group"><label>Quantity Wasted</label><input type="number" id="waste-qty" min="0" step="0.5" placeholder="0" /></div>
+      <div class="field-group"><label>Waste Reason</label>
+        <select id="waste-reason">
+          <option>Over-prepped</option>
+          <option>Expired / Date</option>
+          <option>Dropped / Damaged</option>
+          <option>Quality Fail</option>
+          <option>Equipment Issue</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field-group"><label>Notes (optional)</label>
+        <input type="text" id="waste-notes" placeholder="Any details..." />
+      </div>
+    </div>
+    <button class="btn btn-gold btn-sm" onclick="logWaste()">+ Log Waste Entry</button>
+  </div>
+
+  <div class="sec-label">Today's Entries</div>
+  <div class="panel panel-red">
+    <h2>Today's Waste Log</h2>
+    <div id="waste-entries"><p style="color:var(--text-muted);font-size:14px;font-weight:700;">No waste logged yet today. Add entries above.</p></div>
+    <div id="waste-total-bar" style="display:none;margin-top:16px;padding-top:14px;border-top:2px dashed var(--gray-border);">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <span style="font-weight:800;font-size:14px;color:var(--text-main);">Total Waste Cost Today:</span>
+        <span id="waste-total" style="font-family:'Francois One',sans-serif;font-size:36px;color:var(--pua-red);"></span>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <button class="btn btn-green btn-sm" onclick="saveWasteDay()">💾 Save & Close Day</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  TAB 3 — INSIGHTS                             -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="tab-page" id="tab-insights">
+
+  <div class="sec-label">Cumulative Summary</div>
+  <div class="panel panel-teal">
+    <h2>Waste & COGS Summary</h2>
+    <div class="cards-row" id="insight-cards">
+      <div class="s-card sc-sand"><div class="sc-num">—</div><div class="sc-lbl">Days Tracked</div></div>
+      <div class="s-card sc-red"><div class="sc-num">—</div><div class="sc-lbl">Total Waste $</div></div>
+      <div class="s-card sc-gold"><div class="sc-num">—</div><div class="sc-lbl">Avg Daily Waste</div></div>
+      <div class="s-card sc-coco"><div class="sc-num" style="font-size:16px;padding-top:8px;">—</div><div class="sc-lbl">Top Wasted Item</div></div>
+    </div>
+    <div id="insight-pills" style="margin-bottom:16px;"></div>
+    <div class="chart-wrap" style="height:260px;">
+      <canvas id="waste-chart" role="img" aria-label="Bar chart of waste cost by menu item">Waste cost by item will display here after logging entries.</canvas>
+    </div>
+  </div>
+
+  <div class="panel panel-coco">
+    <h2>Waste by Reason</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;">
+      <div class="chart-wrap" style="height:220px;">
+        <canvas id="reason-chart" role="img" aria-label="Donut chart of waste cost by reason">Waste by reason will appear here.</canvas>
+      </div>
+      <div id="reason-legend"></div>
+    </div>
+  </div>
+
+  <div class="sec-label">Full History</div>
+  <div class="panel panel-green">
+    <h2>Waste History Log</h2>
+    <div id="history-empty" style="color:var(--text-muted);font-size:14px;font-weight:700;padding:8px 0;">
+      No waste history yet. Log waste on the End-of-Day tab and save it to see history here.
+    </div>
+    <table class="data-table" id="history-table" style="display:none;">
+      <thead><tr>
+        <th>Date</th><th>Store</th><th>Item</th><th>Qty</th><th>Reason</th><th>Cost</th><th></th>
+      </tr></thead>
+      <tbody id="history-body"></tbody>
+    </table>
+    <div class="divider"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="btn btn-sm btn-outline" onclick="exportCSV()">📥 Export CSV</button>
+      <button class="btn btn-sm btn-outline" style="color:var(--pua-red);border-color:var(--pua-red-light);" onclick="revisePreviousHistory()">✏️ Revise Previous History</button>
+    </div>
+  </div>
+</div>
+
+</main>
+<footer>Mo' Bettahs Hawaiian Style Food® &nbsp;·&nbsp; Internal GM Tool &nbsp;·&nbsp; Data stored locally in browser</footer>
+
+<script>
+// ══════════════════════════════════════════════
+//  MENU ITEMS DATA
+// ══════════════════════════════════════════════
+const CATEGORIES = [
+  { name:'🍗 Proteins', items:[
+    { id:'chicken_teriyaki', name:'Chicken Teriyaki', unit:'lbs raw',  basePar:40, sf:0.012, cost:3.50 },
+    { id:'chicken_katsu',   name:'Chicken Katsu',    unit:'lbs raw',  basePar:25, sf:0.008, cost:3.20 },
+    { id:'steak',           name:'Steak (Beef)',      unit:'lbs raw',  basePar:20, sf:0.007, cost:8.50 },
+    { id:'spam',            name:'SPAM (Musubi)',      unit:'cans',     basePar:10, sf:0.003, cost:4.50 },
+  ]},
+  { name:'🍚 Sides & Carbs', items:[
+    { id:'white_rice',   name:'White Rice',         unit:'lbs dry',  basePar:30, sf:0.010, cost:0.80 },
+    { id:'mac_salad',    name:'Mac Salad',           unit:'lbs',      basePar:20, sf:0.007, cost:1.20 },
+    { id:'macaroni_dry', name:'Macaroni (dry)',      unit:'lbs',      basePar:8,  sf:0.003, cost:0.90 },
+  ]},
+  { name:'🍘 Musubi', items:[
+    { id:'musubi_spam',     name:'Spam Musubi',    unit:'pieces', basePar:60, sf:0.020, cost:1.50 },
+  ]},
+  { name:'🍰 Desserts', items:[
+    { id:'mango_cheesecake', name:'Mango Cheesecake', unit:'slices', basePar:20, sf:0.007, cost:2.50 },
+  ]},
+  { name:'🥣 Sauces & Prep', items:[
+    { id:'teriyaki_sauce', name:'Teriyaki Sauce',     unit:'qts',  basePar:6, sf:0.002, cost:3.00 },
+    { id:'katsu_sauce',    name:'Katsu Sauce',        unit:'qts',  basePar:4, sf:0.001, cost:2.50 },
+    { id:'mac_dressing',   name:'Mac Salad Dressing', unit:'cups', basePar:8, sf:0.003, cost:0.60 },
+  ]}
+];
+const ALL_ITEMS = CATEGORIES.flatMap(c => c.items);
+
+// ══════════════════════════════════════════════
+//  STORAGE
+// ══════════════════════════════════════════════
+function loadHistory() { try { return JSON.parse(localStorage.getItem('mb_waste_v2') || '[]'); } catch(e) { return []; } }
+function saveHistory(h) { localStorage.setItem('mb_waste_v2', JSON.stringify(h)); }
+
+// ══════════════════════════════════════════════
+//  TABS
+// ══════════════════════════════════════════════
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'insights') renderInsights();
+}
+
+// ══════════════════════════════════════════════
+//  BUILD PREP INPUT TABLE
+// ══════════════════════════════════════════════
+const tbody = document.getElementById('items-body');
+CATEGORIES.forEach(cat => {
+  const cr = document.createElement('tr'); cr.className = 'cat-row';
+  cr.innerHTML = `<td colspan="5">${cat.name}</td>`; tbody.appendChild(cr);
+  cat.items.forEach(item => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><div class="i-name">${item.name}</div><div class="i-unit">${item.unit}</div></td>
+      <td><span id="par_${item.id}" style="font-family:'Francois One',sans-serif;font-size:15px;color:var(--pua-red);">—</span></td>
+      <td><input type="number" id="oh_${item.id}" min="0" step="0.5" placeholder="0" oninput="updatePar()" /></td>
+      <td><input type="number" id="mult_${item.id}" min="0.5" max="5" step="0.1" value="1.0" style="width:70px;" oninput="updatePar()" /></td>
+      <td><input type="number" id="cost_${item.id}" min="0" step="0.01" value="${item.cost}" style="width:78px;" /></td>
+    `;
+    tbody.appendChild(tr);
+  });
+});
+
+// Build waste item dropdown
+const wiSel = document.getElementById('waste-item');
+CATEGORIES.forEach(cat => {
+  const og = document.createElement('optgroup'); og.label = cat.name;
+  cat.items.forEach(item => {
+    const o = document.createElement('option'); o.value = item.id; o.textContent = item.name; og.appendChild(o);
+  });
+  wiSel.appendChild(og);
+});
+
+// Set dates
+const today = new Date();
+const todayStr = today.toISOString().split('T')[0];
+document.getElementById('prep-date').value = todayStr;
+document.getElementById('waste-date').value = todayStr;
+const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+document.getElementById('day-of-week').value = days[today.getDay()];
+
+// ══════════════════════════════════════════════
+//  PAR CALCULATION
+// ══════════════════════════════════════════════
+function calcPar(item, projSales) {
+  const diff = (projSales - 3000) / 500;
+  const raw = item.basePar + (diff * item.sf * 500);
+  const mult = parseFloat(document.getElementById('mult_' + item.id)?.value) || 1;
+  return Math.max(0, Math.round(raw * mult * 10) / 10);
+}
+
+function updatePar() {
+  const s = parseFloat(document.getElementById('proj-sales').value) || 3000;
+  ALL_ITEMS.forEach(item => {
+    const par = calcPar(item, s);
+    const el = document.getElementById('par_' + item.id);
+    if (el) el.textContent = par + ' ' + item.unit;
+  });
+}
+updatePar();
+
+// ══════════════════════════════════════════════
+//  CALCULATE PREP
+// ══════════════════════════════════════════════
+function calculate() {
+  const projSales = parseFloat(document.getElementById('proj-sales').value) || 0;
+  const storeName = document.getElementById('store-name').value.trim() || "Mo' Bettahs";
+  const prepDate  = document.getElementById('prep-date').value;
+  const dayOfWeek = document.getElementById('day-of-week').value;
+
+  if (!projSales) { alert('Please enter a Projected Sales amount!'); return; }
+
+  let needCount = 0, goodCount = 0, skipCount = 0, totalPrepCost = 0;
+  const rb = document.getElementById('results-body'); rb.innerHTML = '';
+
+  CATEGORIES.forEach(cat => {
+    const cr = document.createElement('tr'); cr.className = 'cat-row';
+    cr.innerHTML = `<td colspan="6">${cat.name}</td>`; rb.appendChild(cr);
+
+    cat.items.forEach(item => {
+      const par      = calcPar(item, projSales);
+      const onHand   = parseFloat(document.getElementById('oh_' + item.id)?.value) || 0;
+      const toMake   = Math.max(0, Math.round((par - onHand) * 10) / 10);
+      const costPer  = parseFloat(document.getElementById('cost_' + item.id)?.value) || item.cost;
+      const prepCost = toMake > 0 ? toMake * costPer : 0;
+      totalPrepCost += prepCost;
+
+      let sb, nc, st;
+      if (onHand >= par)   { sb='badge-good'; st='✅ Good';  nc='good'; goodCount++; }
+      else if (toMake===0) { sb='badge-zero'; st='—';        nc='';     skipCount++; }
+      else                 { sb='badge-make'; st='🔴 Make';  nc='need'; needCount++; }
+
+      const makeColor = nc==='need' ? 'var(--pua-red)' : nc==='good' ? 'var(--lush-green)' : 'var(--text-muted)';
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><div class="i-name">${item.name}</div><div class="i-unit">${item.unit}</div></td>
+        <td><strong>${par}</strong></td>
+        <td>${onHand}</td>
+        <td><span style="font-family:'Francois One',sans-serif;font-size:18px;color:${makeColor}">${toMake > 0 ? toMake : '—'}</span></td>
+        <td style="font-weight:700;color:var(--text-muted);">${prepCost > 0 ? '$' + prepCost.toFixed(2) : '—'}</td>
+        <td><span class="badge ${sb}">${st}</span></td>
+      `;
+      rb.appendChild(tr);
+    });
+  });
+
+  document.getElementById('summary-cards').innerHTML = `
+    <div class="s-card sc-red"><div class="sc-num">${needCount}</div><div class="sc-lbl">Items to Prep</div></div>
+    <div class="s-card sc-green"><div class="sc-num">${goodCount}</div><div class="sc-lbl">Items Good</div></div>
+    <div class="s-card sc-sand"><div class="sc-num">${skipCount}</div><div class="sc-lbl">No Action</div></div>
+    <div class="s-card sc-gold"><div class="sc-num">$${totalPrepCost.toFixed(0)}</div><div class="sc-lbl">Est. Prep Cost</div></div>
+  `;
+
+  const ds = prepDate
+    ? new Date(prepDate + 'T12:00:00').toLocaleDateString('en-US', {weekday:'long',month:'long',day:'numeric',year:'numeric'})
+    : dayOfWeek;
+  document.getElementById('results-meta').textContent = `${storeName} · ${ds} · Projected Sales: $${projSales.toLocaleString()}`;
+  document.getElementById('results-note').innerHTML =
+    `📌 Pars calculated for <strong>$${projSales.toLocaleString()}</strong> projected sales. Always apply GM judgment for catering, events, or weather.`;
+
+  const rp = document.getElementById('prep-results');
+  rp.classList.add('visible');
+  rp.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  document.getElementById('waste-store').value = document.getElementById('store-name').value;
+}
+
+// ══════════════════════════════════════════════
+//  WASTE LOG
+// ══════════════════════════════════════════════
+let todayEntries = [];
+
+function logWaste() {
+  const dateVal = document.getElementById('waste-date').value;
+  const store   = document.getElementById('waste-store').value.trim();
+  const itemId  = document.getElementById('waste-item').value;
+  const qty     = parseFloat(document.getElementById('waste-qty').value) || 0;
+  const reason  = document.getElementById('waste-reason').value;
+  const notes   = document.getElementById('waste-notes').value.trim();
+
+  if (!itemId) { alert('Please select an item.'); return; }
+  if (qty <= 0) { alert('Please enter a quantity greater than 0.'); return; }
+
+  const item    = ALL_ITEMS.find(i => i.id === itemId);
+  const costPer = parseFloat(document.getElementById('cost_' + itemId)?.value) || item.cost;
+  const entry   = { id: Date.now(), date: dateVal, store, itemId, itemName: item.name, unit: item.unit, qty, reason, notes, costPer, totalCost: qty * costPer };
+  todayEntries.push(entry);
+  renderTodayWaste();
+  document.getElementById('waste-qty').value = '';
+  document.getElementById('waste-notes').value = '';
+}
+
+function renderTodayWaste() {
+  const container = document.getElementById('waste-entries');
+  if (!todayEntries.length) {
+    container.innerHTML = '<p style="color:var(--text-muted);font-size:14px;font-weight:700;">No waste logged yet today. Add entries above.</p>';
+    document.getElementById('waste-total-bar').style.display = 'none';
+    return;
+  }
+  let total = 0;
+  container.innerHTML = todayEntries.map(e => {
+    total += e.totalCost;
+    return `<div class="waste-entry">
+      <div style="flex:1;min-width:180px;">
+        <div class="we-name">${e.itemName}</div>
+        <div class="we-meta">${e.qty} ${e.unit} &nbsp;·&nbsp; ${e.reason}${e.notes ? ' &nbsp;·&nbsp; ' + e.notes : ''} &nbsp;·&nbsp; ${e.date}</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="we-cost">$${e.totalCost.toFixed(2)}</div>
+        <div class="we-meta">$${e.costPer.toFixed(2)} / ${e.unit}</div>
+      </div>
+      <button class="we-delete" onclick="deleteEntry(${e.id})">✕</button>
+    </div>`;
+  }).join('');
+  document.getElementById('waste-total').textContent = '$' + total.toFixed(2);
+  document.getElementById('waste-total-bar').style.display = 'block';
+}
+
+function deleteEntry(id) { todayEntries = todayEntries.filter(e => e.id !== id); renderTodayWaste(); }
+
+function saveWasteDay() {
+  if (!todayEntries.length) { alert('No entries to save!'); return; }
+  const h = loadHistory();
+  todayEntries.forEach(e => h.push(e));
+  saveHistory(h);
+  todayEntries = [];
+  renderTodayWaste();
+  alert("✅ Waste entries saved! Switch to the Waste Insights tab to see your report.");
+  renderInsights();
+}
+
+// ══════════════════════════════════════════════
+//  INSIGHTS
+// ══════════════════════════════════════════════
+let wasteChartInst = null, reasonChartInst = null;
+
+function renderInsights() {
+  const history = loadHistory();
+
+  // History table
+  const ht = document.getElementById('history-table');
+  const hb = document.getElementById('history-body');
+  const he = document.getElementById('history-empty');
+  if (!history.length) { ht.style.display = 'none'; he.style.display = 'block'; }
+  else {
+    ht.style.display = 'table'; he.style.display = 'none';
+    hb.innerHTML = [...history].reverse().map(e => `
+      <tr class="hist-row">
+        <td>${e.date}</td>
+        <td>${e.store || '—'}</td>
+        <td><strong>${e.itemName}</strong></td>
+        <td>${e.qty} ${e.unit}</td>
+        <td><span class="badge badge-warn">${e.reason}</span></td>
+        <td style="font-family:'Francois One',sans-serif;font-size:15px;color:var(--pua-red);">$${e.totalCost.toFixed(2)}</td>
+        <td><button style="background:none;border:none;cursor:pointer;color:var(--text-muted);font-size:13px;" onclick="deleteHistEntry(${e.id})">✕</button></td>
+      </tr>`).join('');
+  }
+
+  // Summary stats
+  const days      = new Set(history.map(e => e.date)).size;
+  const totalCost = history.reduce((s, e) => s + e.totalCost, 0);
+  const avgDaily  = days > 0 ? totalCost / days : 0;
+
+  const byCost = {};
+  history.forEach(e => { byCost[e.itemName] = (byCost[e.itemName] || 0) + e.totalCost; });
+  const topItem = Object.entries(byCost).sort((a, b) => b[1] - a[1])[0];
+
+  document.getElementById('insight-cards').innerHTML = `
+    <div class="s-card sc-sand"><div class="sc-num">${days}</div><div class="sc-lbl">Days Tracked</div></div>
+    <div class="s-card sc-red"><div class="sc-num">$${totalCost.toFixed(0)}</div><div class="sc-lbl">Total Waste $</div></div>
+    <div class="s-card sc-gold"><div class="sc-num">$${avgDaily.toFixed(0)}</div><div class="sc-lbl">Avg Daily Waste</div></div>
+    <div class="s-card sc-coco"><div class="sc-num" style="font-size:${topItem&&topItem[0].length>10?'13px':'16px'};padding-top:8px;">${topItem ? topItem[0] : '—'}</div><div class="sc-lbl">Top Wasted Item</div></div>
+  `;
+
+  // Smart insight pills
+  const pills = [];
+  if (history.length === 0) { document.getElementById('insight-pills').innerHTML = ''; }
+  else {
+    if (avgDaily > 100) pills.push({ text: `⚠️ Daily waste exceeds $100 — review par levels`, warn: true });
+    if (topItem && topItem[1] > 50) pills.push({ text: `🔴 ${topItem[0]} accounts for $${topItem[1].toFixed(0)} in total waste`, warn: true });
+    const overPrep = history.filter(e => e.reason === 'Over-prepped');
+    if (overPrep.length >= 3) pills.push({ text: `📉 ${overPrep.length} over-prep incidents — consider reducing pars`, warn: true });
+    if (days >= 7 && avgDaily < 50) pills.push({ text: `✅ Great job — avg daily waste under $50`, warn: false });
+    document.getElementById('insight-pills').innerHTML = pills.map(p =>
+      `<span class="insight-pill${p.warn?' warn':''}">${p.text}</span>`).join('');
+  }
+
+  // Bar chart — waste by item
+  const itemNames = Object.keys(byCost).sort((a, b) => byCost[b] - byCost[a]).slice(0, 10);
+  const itemVals  = itemNames.map(n => parseFloat(byCost[n].toFixed(2)));
+  const wCtx = document.getElementById('waste-chart').getContext('2d');
+  if (wasteChartInst) wasteChartInst.destroy();
+  wasteChartInst = new Chart(wCtx, {
+    type: 'bar',
+    data: { labels: itemNames, datasets: [{ label: 'Waste Cost ($)', data: itemVals, backgroundColor: '#DA291C', borderColor: '#A81E13', borderWidth: 1, borderRadius: 5 }] },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { y: { beginAtZero: true, ticks: { callback: v => '$' + v, font: { family: 'Nunito', weight: '700' } }, grid: { color: '#E2D9C8' } }, x: { ticks: { font: { family: 'Nunito', weight: '700' } }, grid: { display: false } } }
+    }
+  });
+
+  // Donut — waste by reason
+  const byReason = {};
+  history.forEach(e => { byReason[e.reason] = (byReason[e.reason] || 0) + e.totalCost; });
+  const rLabels = Object.keys(byReason);
+  const rVals   = rLabels.map(r => parseFloat(byReason[r].toFixed(2)));
+  const COLORS  = ['#DA291C','#FAAB1C','#173F35','#924C2E','#A5B99C','#221E1E'];
+  const rCtx = document.getElementById('reason-chart').getContext('2d');
+  if (reasonChartInst) reasonChartInst.destroy();
+  reasonChartInst = new Chart(rCtx, {
+    type: 'doughnut',
+    data: { labels: rLabels, datasets: [{ data: rVals, backgroundColor: COLORS.slice(0, rLabels.length), borderWidth: 3, borderColor: '#FCF6EE' }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+  });
+
+  const totalR = rVals.reduce((s, v) => s + v, 0);
+  document.getElementById('reason-legend').innerHTML = rLabels.length
+    ? rLabels.map((l, i) => `
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <span style="width:13px;height:13px;border-radius:3px;background:${COLORS[i]};flex-shrink:0;display:inline-block;"></span>
+          <span style="font-weight:800;font-size:13px;flex:1;">${l}</span>
+          <span style="color:var(--text-muted);font-size:12px;font-weight:700;">$${rVals[i].toFixed(2)} &nbsp;(${totalR > 0 ? Math.round(rVals[i]/totalR*100) : 0}%)</span>
+        </div>`).join('')
+    : '<p style="color:var(--text-muted);font-size:13px;font-weight:700;">No data yet.</p>';
+}
+
+// ══════════════════════════════════════════════
+//  HISTORY MANAGEMENT
+// ══════════════════════════════════════════════
+function deleteHistEntry(id) {
+  if (!confirm('Remove this entry?')) return;
+  saveHistory(loadHistory().filter(e => e.id !== id));
+  renderInsights();
+}
+
+function revisePreviousHistory() {
+  alert('To revise previous history, use the ✕ next to an individual history entry to remove it, then re-enter the corrected waste entry on the End-of-Day Waste tab and save the day.');
+}
+
+function exportCSV() {
+  const h = loadHistory();
+  if (!h.length) { alert('No history to export.'); return; }
+  const headers = ['Date','Store','Item','Unit','Qty','Reason','Notes','Cost Per Unit','Total Cost'];
+  const rows    = h.map(e => [e.date, e.store||'', e.itemName, e.unit, e.qty, e.reason, e.notes||'', e.costPer.toFixed(2), e.totalCost.toFixed(2)]);
+  const csv     = [headers, ...rows].map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+  a.download = 'mobettahs_waste_' + todayStr + '.csv';
+  a.click();
+}
+
+renderInsights();
+</script>
+</body>
+</html>
